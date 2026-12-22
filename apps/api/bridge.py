@@ -211,7 +211,7 @@ class DomainBridge:
     """Thread-safe wrapper around BenchmarkWatcher's domain modules."""
 
     def __init__(self, flask_config: Any = None):
-        self.flask_app = create_app(flask_config)
+        self.flask_app = create_app() if flask_config is None else create_app(flask_config)
 
     @contextmanager
     def ctx(self):

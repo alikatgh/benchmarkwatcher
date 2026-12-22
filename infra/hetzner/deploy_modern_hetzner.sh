@@ -37,6 +37,7 @@ runuser -u "${APP_USER}" -- rm -rf "${APP_DIR}/apps/web/.next/standalone/apps/we
 runuser -u "${APP_USER}" -- cp -r "${APP_DIR}/apps/web/.next/static" "${APP_DIR}/apps/web/.next/standalone/apps/web/.next/static"
 
 echo "==> Installing/updating systemd units"
+install -d -o "${APP_USER}" -g "${APP_USER}" -m 750 "${APP_DIR}/instance" "${APP_DIR}/tmp"
 install -m 644 "${APP_DIR}/infra/hetzner/benchmarkwatcher-api.service" /etc/systemd/system/benchmarkwatcher-api.service
 install -m 644 "${APP_DIR}/infra/hetzner/benchmarkwatcher-web.service" /etc/systemd/system/benchmarkwatcher-web.service
 systemctl daemon-reload
