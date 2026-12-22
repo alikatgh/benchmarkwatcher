@@ -1,0 +1,53 @@
+name: Deploy Modern Stack (Hetzner)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Branch to deploy on the Hetzner host"
+        required: false
+        default: "main"
+
+concurrency:
+  group: deploy-hetzner-modern
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to Hetzner over SSH
+        env:
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+          HETZNER_SSH_KEY: ${{ secrets.HETZNER_SSH_KEY }}
+          HETZNER_HOST_KEY: ${{ secrets.HETZNER_HOST_KEY }}
+          TARGET_BRANCH: ${{ github.event.inputs.branch || 'main' }}
+        run: |
+          set -euo pipefail
+          if [ -z "${HETZNER_HOST}" ] || [ -z "${HETZNER_SSH_KEY}" ]; then
+            echo "Skipping deploy: set HETZNER_HOST and HETZNER_SSH_KEY in Repository Secrets to enable automatic Hetzner deploys."
+            exit 0
+          fi
+
+          SSH_USER="${HETZNER_USER:-root}"
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "${HETZNER_SSH_KEY}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+          if [ -n "${HETZNER_HOST_KEY}" ]; then
+            printf '%s\n' "${HETZNER_HOST_KEY}" > ~/.ssh/known_hosts
+            SSH_OPTS="-o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+          else
+            ssh-keyscan -H "${HETZNER_HOST}" >> ~/.ssh/known_hosts 2>/dev/null
+            SSH_OPTS="-o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+          fi
+
+          ssh -i ~/.ssh/deploy_key -o BatchMode=yes ${SSH_OPTS} "${SSH_USER}@${HETZNER_HOST}" \
+            "runuser -u benchmarkwatcher -- git -C /home/benchmarkwatcher/app fetch origin '${TARGET_BRANCH}' && \
+             runuser -u benchmarkwatcher -- git -C /home/benchmarkwatcher/app checkout '${TARGET_BRANCH}' && \
+             runuser -u benchmarkwatcher -- git -C /home/benchmarkwatcher/app pull --ff-only origin '${TARGET_BRANCH}' && \
+             bash /home/benchmarkwatcher/app/infra/hetzner/deploy_modern_hetzner.sh '${TARGET_BRANCH}'"

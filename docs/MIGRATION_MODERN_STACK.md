@@ -56,6 +56,15 @@ benchmarkwatcher.online {
 }
 ```
 
+## Automated Hetzner Deploy (GitHub Actions)
+
+`.github/workflows/deploy-modern.yml` deploys automatically on pushes to `main` (and via manual **Run workflow**) once you add these GitHub Repository Secrets (**Settings → Secrets and variables → Actions**):
+
+- `HETZNER_HOST` — your Hetzner server IP or hostname
+- `HETZNER_SSH_KEY` — the private SSH key authorized on the host
+- `HETZNER_USER` *(optional, defaults to `root`)*
+- `HETZNER_HOST_KEY` *(optional, pinned `ssh-keyscan` line for strict host key verification)*
+
 ## Verification Gates
 
 ```bash
