@@ -1,0 +1,24 @@
+[Unit]
+Description=BenchmarkWatcher FastAPI v2 (loopback 127.0.0.1:8002)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=benchmarkwatcher
+Group=benchmarkwatcher
+WorkingDirectory=/home/benchmarkwatcher/app
+EnvironmentFile=-/home/benchmarkwatcher/app/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/benchmarkwatcher/app/venv/bin/uvicorn apps.api.main:app --host 127.0.0.1 --port 8002 --workers 2
+Restart=always
+RestartSec=3
+MemoryMax=512M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/benchmarkwatcher/app/instance /home/benchmarkwatcher/app/tmp
+ReadOnlyPaths=/home/benchmarkwatcher/app/data
+
+[Install]
+WantedBy=multi-user.target

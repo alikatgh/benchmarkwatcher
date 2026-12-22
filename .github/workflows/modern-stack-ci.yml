@@ -1,0 +1,47 @@
+name: Modern Stack CI
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  api-and-vocab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vocabulary safety guard
+        run: node scripts/check-vocab.js --fail-on-warn
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FastAPI v2 dependencies
+        run: pip install -r apps/api/requirements.txt httpx pytest
+      - name: Run FastAPI v2 pytest suite
+        run: python -m pytest tests/test_api_v2.py -v
+
+  web-build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install workspace packages
+        run: pnpm install --filter @benchmarkwatcher/web... --filter @benchmarkwatcher/ui... --filter @benchmarkwatcher/api-client...
+      - name: Typecheck API client and web app
+        run: |
+          pnpm --filter @benchmarkwatcher/api-client typecheck
+          pnpm --filter @benchmarkwatcher/web typecheck
+      - name: Run Vitest unit tests
+        run: pnpm --filter @benchmarkwatcher/web test
+      - name: Production Next.js build
+        run: pnpm --filter @benchmarkwatcher/web build

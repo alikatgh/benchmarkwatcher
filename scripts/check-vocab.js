@@ -62,6 +62,9 @@ const CHECK_EXTENSIONS = ['.js', '.ts', '.jsx', '.tsx', '.html', '.jinja', '.jin
 const DEFAULT_SCAN_PATHS = [
     'app/templates',
     'app/static/js',
+    'apps/web/src',
+    'apps/api/content.py',
+    'packages/ui/src',
     'mobile/App.tsx',
     'mobile/app.json',
     'mobile/components',

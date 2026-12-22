@@ -1,0 +1,235 @@
+/*
+ * BenchmarkWatcher Unified Design Tokens (Tailwind CSS v4)
+ * Replaces dual Tailwind v3/v4 builds and 20 legacy stylesheets with one
+ * semantic CSS variable layer supporting 6 appearances and 3 change palettes.
+ */
+
+:root,
+html[data-theme="light"] {
+  --bw-bg: #ede9e3;
+  --bw-surface: #faf8f5;
+  --bw-surface-elevated: #ffffff;
+  --bw-surface-muted: #e5e0d8;
+  --bw-ink: #262320;
+  --bw-ink-muted: #5f5954;
+  --bw-ink-subtle: #7c756e;
+  --bw-border: rgba(38, 35, 32, 0.14);
+  --bw-border-strong: rgba(38, 35, 32, 0.26);
+  --bw-accent: #0f5499;
+  --bw-accent-hover: #0b4177;
+  --bw-accent-ink: #ffffff;
+  --bw-accent-soft: rgba(15, 84, 153, 0.09);
+  --bw-chart-line: #0f5499;
+  --bw-chart-area-top: rgba(15, 84, 153, 0.22);
+  --bw-chart-area-bottom: rgba(15, 84, 153, 0.01);
+  --bw-chart-grid: rgba(38, 35, 32, 0.09);
+  --bw-chart-compare-1: #990f3d;
+  --bw-chart-compare-2: #0d7680;
+  --bw-chart-compare-3: #b45309;
+}
+
+html[data-theme="dark"] {
+  --bw-bg: #0b0e13;
+  --bw-surface: #131820;
+  --bw-surface-elevated: #1a212c;
+  --bw-surface-muted: #1e2633;
+  --bw-ink: #ece9e3;
+  --bw-ink-muted: #a6a29a;
+  --bw-ink-subtle: #7f7c75;
+  --bw-border: rgba(236, 233, 227, 0.11);
+  --bw-border-strong: rgba(236, 233, 227, 0.22);
+  --bw-accent: #2ea7b3;
+  --bw-accent-hover: #3ec1ce;
+  --bw-accent-ink: #071316;
+  --bw-accent-soft: rgba(46, 167, 179, 0.14);
+  --bw-chart-line: #38c4d1;
+  --bw-chart-area-top: rgba(56, 196, 209, 0.25);
+  --bw-chart-area-bottom: rgba(56, 196, 209, 0.01);
+  --bw-chart-grid: rgba(236, 233, 227, 0.08);
+  --bw-chart-compare-1: #f59e0b;
+  --bw-chart-compare-2: #f43f5e;
+  --bw-chart-compare-3: #34d399;
+}
+
+html[data-theme="mono-light"] {
+  --bw-bg: #f3f3f3;
+  --bw-surface: #ffffff;
+  --bw-surface-elevated: #ffffff;
+  --bw-surface-muted: #e9e9e9;
+  --bw-ink: #0a0a0a;
+  --bw-ink-muted: #4d4d4d;
+  --bw-ink-subtle: #737373;
+  --bw-border: rgba(10, 10, 10, 0.16);
+  --bw-border-strong: rgba(10, 10, 10, 0.34);
+  --bw-accent: #111111;
+  --bw-accent-hover: #2d2d2d;
+  --bw-accent-ink: #ffffff;
+  --bw-accent-soft: rgba(10, 10, 10, 0.07);
+  --bw-chart-line: #111111;
+  --bw-chart-area-top: rgba(17, 17, 17, 0.16);
+  --bw-chart-area-bottom: rgba(17, 17, 17, 0.01);
+  --bw-chart-grid: rgba(10, 10, 10, 0.1);
+  --bw-chart-compare-1: #525252;
+  --bw-chart-compare-2: #737373;
+  --bw-chart-compare-3: #a3a3a3;
+}
+
+html[data-theme="mono-dark"] {
+  --bw-bg: #000000;
+  --bw-surface: #0b0b0b;
+  --bw-surface-elevated: #141414;
+  --bw-surface-muted: #1b1b1b;
+  --bw-ink: #ffffff;
+  --bw-ink-muted: #b0b0b0;
+  --bw-ink-subtle: #828282;
+  --bw-border: rgba(255, 255, 255, 0.16);
+  --bw-border-strong: rgba(255, 255, 255, 0.34);
+  --bw-accent: #ffffff;
+  --bw-accent-hover: #d8d8d8;
+  --bw-accent-ink: #000000;
+  --bw-accent-soft: rgba(255, 255, 255, 0.1);
+  --bw-chart-line: #ffffff;
+  --bw-chart-area-top: rgba(255, 255, 255, 0.2);
+  --bw-chart-area-bottom: rgba(255, 255, 255, 0.01);
+  --bw-chart-grid: rgba(255, 255, 255, 0.1);
+  --bw-chart-compare-1: #a3a3a3;
+  --bw-chart-compare-2: #737373;
+  --bw-chart-compare-3: #d4d4d4;
+}
+
+html[data-theme="bloomberg"] {
+  --bw-bg: #0d1014;
+  --bw-surface: #151a20;
+  --bw-surface-elevated: #1e252e;
+  --bw-surface-muted: #242c36;
+  --bw-ink: #eef1f4;
+  --bw-ink-muted: #a6b0ba;
+  --bw-ink-subtle: #7c8793;
+  --bw-border: #303945;
+  --bw-border-strong: #4b5766;
+  --bw-accent: #ff9f38;
+  --bw-accent-hover: #ffb463;
+  --bw-accent-ink: #0d1014;
+  --bw-accent-soft: rgba(255, 159, 56, 0.14);
+  --bw-chart-line: #ff9f38;
+  --bw-chart-area-top: rgba(255, 159, 56, 0.24);
+  --bw-chart-area-bottom: rgba(255, 159, 56, 0.01);
+  --bw-chart-grid: rgba(255, 159, 56, 0.12);
+  --bw-chart-compare-1: #38bdf8;
+  --bw-chart-compare-2: #4ade80;
+  --bw-chart-compare-3: #fb7185;
+}
+
+html[data-theme="ft"] {
+  --bw-bg: #f6e7d8;
+  --bw-surface: #fff4ea;
+  --bw-surface-elevated: #fffaf5;
+  --bw-surface-muted: #edd9c6;
+  --bw-ink: #33302e;
+  --bw-ink-muted: #66605c;
+  --bw-ink-subtle: #807973;
+  --bw-border: rgba(51, 48, 46, 0.17);
+  --bw-border-strong: rgba(51, 48, 46, 0.3);
+  --bw-accent: #990f3d;
+  --bw-accent-hover: #7a0c31;
+  --bw-accent-ink: #ffffff;
+  --bw-accent-soft: rgba(153, 15, 61, 0.09);
+  --bw-chart-line: #0d7680;
+  --bw-chart-area-top: rgba(13, 118, 128, 0.22);
+  --bw-chart-area-bottom: rgba(13, 118, 128, 0.01);
+  --bw-chart-grid: rgba(51, 48, 46, 0.1);
+  --bw-chart-compare-1: #990f3d;
+  --bw-chart-compare-2: #0f5499;
+  --bw-chart-compare-3: #b45309;
+}
+
+/* Historical change color palettes */
+:root,
+html[data-market="western"] {
+  --bw-delta-up: #0d7680;
+  --bw-delta-down: #990f3d;
+  --bw-delta-up-bg: rgba(13, 118, 128, 0.12);
+  --bw-delta-down-bg: rgba(153, 15, 61, 0.12);
+  --bw-delta-flat: #6b7280;
+  --bw-delta-flat-bg: rgba(107, 114, 128, 0.12);
+}
+
+html.dark[data-market="western"] {
+  --bw-delta-up: #34d399;
+  --bw-delta-down: #fb7185;
+  --bw-delta-up-bg: rgba(52, 211, 153, 0.14);
+  --bw-delta-down-bg: rgba(251, 113, 133, 0.14);
+}
+
+html[data-theme="bloomberg"][data-market="western"] {
+  --bw-delta-up: #22c55e;
+  --bw-delta-down: #f87171;
+  --bw-delta-up-bg: rgba(34, 197, 94, 0.15);
+  --bw-delta-down-bg: rgba(248, 113, 113, 0.15);
+}
+
+html[data-market="asian"] {
+  --bw-delta-up: #990f3d;
+  --bw-delta-down: #0d7680;
+  --bw-delta-up-bg: rgba(153, 15, 61, 0.12);
+  --bw-delta-down-bg: rgba(13, 118, 128, 0.12);
+}
+
+html.dark[data-market="asian"] {
+  --bw-delta-up: #fb7185;
+  --bw-delta-down: #34d399;
+  --bw-delta-up-bg: rgba(251, 113, 133, 0.14);
+  --bw-delta-down-bg: rgba(52, 211, 153, 0.14);
+}
+
+html[data-market="monochrome"] {
+  --bw-delta-up: var(--bw-ink);
+  --bw-delta-down: var(--bw-ink-muted);
+  --bw-delta-up-bg: var(--bw-surface-muted);
+  --bw-delta-down-bg: var(--bw-surface-muted);
+}
+
+/* Base editorial hygiene */
+html {
+  background-color: var(--bw-bg);
+  color: var(--bw-ink);
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bw-bg);
+  color: var(--bw-ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--bw-accent);
+  color: var(--bw-accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--bw-accent);
+  outline-offset: 2px;
+}
+
+.bw-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.bw-date {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

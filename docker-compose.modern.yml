@@ -1,0 +1,40 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8002:8002"
+    environment:
+      - PUBLIC_LIBRARY_DB=/srv/benchmarkwatcher/data/public-library.sqlite3
+      - WORKSPACE_ENABLED=${WORKSPACE_ENABLED:-0}
+      - WORKSPACE_SESSION_SECRET=${WORKSPACE_SESSION_SECRET:-}
+      - WORKSPACE_ENCRYPTION_KEY=${WORKSPACE_ENCRYPTION_KEY:-}
+      - WORKSPACE_DB=/srv/benchmarkwatcher/instance/workspace.sqlite3
+      - API_CORS_ORIGINS=${API_CORS_ORIGINS:-https://benchmarkwatcher.online}
+    volumes:
+      - ./data:/srv/benchmarkwatcher/data:ro
+      - bw_workspace_instance:/srv/benchmarkwatcher/instance
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/api/v2/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      - API_V2_INTERNAL_URL=http://api:8002
+      - NEXT_PUBLIC_API_URL=
+
+volumes:
+  bw_workspace_instance:
