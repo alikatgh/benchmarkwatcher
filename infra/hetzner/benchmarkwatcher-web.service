@@ -1,0 +1,26 @@
+[Unit]
+Description=BenchmarkWatcher Next.js Standalone Web App (loopback 127.0.0.1:3000)
+After=network-online.target benchmarkwatcher-api.service
+Wants=benchmarkwatcher-api.service
+
+[Service]
+Type=simple
+User=benchmarkwatcher
+Group=benchmarkwatcher
+WorkingDirectory=/home/benchmarkwatcher/app
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOSTNAME=127.0.0.1
+Environment=NEXT_TELEMETRY_DISABLED=1
+Environment=API_V2_INTERNAL_URL=http://127.0.0.1:8002
+Environment=NEXT_PUBLIC_API_URL=
+ExecStart=/usr/bin/node /home/benchmarkwatcher/app/apps/web/.next/standalone/apps/web/server.js
+Restart=always
+RestartSec=3
+MemoryMax=512M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

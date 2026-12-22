@@ -1,0 +1,8 @@
+packages:
+  - 'packages/*'
+  - 'apps/web'
+
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  sharp: true

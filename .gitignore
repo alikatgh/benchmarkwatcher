@@ -107,8 +107,10 @@ test-results/
 *.tar.gz
 *.zip
 
-# Node.js
+# Node.js / Next.js
 node_modules/
+.next/
+apps/web/next-env.d.ts
 package-lock.json
 !/package-lock.json
 passenger_boot_error.log
