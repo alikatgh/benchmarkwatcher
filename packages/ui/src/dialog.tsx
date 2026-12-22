@@ -23,10 +23,13 @@ export function DialogContent({
 }) {
   return (
     <RadixDialog.Portal>
-      <RadixDialog.Overlay className="fixed inset-0 z-50 bg-black/45 backdrop-blur-[1px]" />
+      <RadixDialog.Overlay
+        className="bw-fade-in fixed inset-0 z-50 backdrop-blur-[1.5px]"
+        style={{ backgroundColor: "var(--bw-scrim)" }}
+      />
       <RadixDialog.Content
         className={cn(
-          "fixed left-1/2 top-1/2 z-50 w-[min(520px,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border border-[var(--bw-border-strong)] bg-[var(--bw-surface-elevated)] p-6 text-[var(--bw-ink)] shadow-2xl",
+          "bw-dialog-in fixed left-1/2 top-1/2 z-50 w-[min(540px,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border border-[var(--bw-border-strong)] bg-[var(--bw-surface-elevated)] p-6 text-[var(--bw-ink)] shadow-2xl",
           className
         )}
         {...props}
@@ -48,7 +51,7 @@ export function DialogContent({
             {showClose && (
               <RadixDialog.Close
                 aria-label="Close dialog"
-                className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--bw-ink-muted)] hover:bg-[var(--bw-surface-muted)] hover:text-[var(--bw-ink)] cursor-pointer"
+                className="bw-pressable inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--bw-ink-muted)] hover:bg-[var(--bw-surface-muted)] hover:text-[var(--bw-ink)] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </RadixDialog.Close>

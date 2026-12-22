@@ -45,6 +45,9 @@ export default async function LibraryDetailPage({
     period: pt.period,
   }));
   const latest = rec.history[rec.history.length - 1];
+  const metadataEntries = Object.entries(rec.metadata || {}).filter(
+    ([, val]) => val !== null && val !== undefined && String(val).trim() !== ""
+  );
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
@@ -111,6 +114,7 @@ export default async function LibraryDetailPage({
           currency={rec.unit || "Value"}
           history={chartHistory}
           height={340}
+          fullCsvUrl={`/api/v2/library/series/${encodeURIComponent(rec.id)}/export.csv`}
         />
       </Card>
 
@@ -123,33 +127,71 @@ export default async function LibraryDetailPage({
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-[var(--bw-border)] bg-[var(--bw-surface-muted)]/60 text-[11px] font-semibold uppercase tracking-wider text-[var(--bw-ink-muted)]">
+              <tr className="border-b border-[var(--bw-border)] bg-[var(--bw-surface-muted)]/60 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--bw-ink-muted)]">
                 <th className="px-4 py-2">Period</th>
                 <th className="px-3 py-2 text-right">Exact source value</th>
                 <th className="px-3 py-2">Unit</th>
-                <th className="px-3 py-2">Status / Note</th>
+                <th className="px-3 py-2">Source &amp; notes</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--bw-border)]">
-              {[...rec.history].reverse().map((pt) => (
-                <tr key={pt.period} className="hover:bg-[var(--bw-surface-muted)]/40">
-                  <td className="bw-date px-4 py-2 font-mono text-[var(--bw-ink)]">{pt.period}</td>
-                  <td className="bw-num px-3 py-2 text-right font-medium text-[var(--bw-ink)]">
-                    {String(pt.display_value)}
-                  </td>
-                  <td className="px-3 py-2 text-[var(--bw-ink-muted)]">{rec.unit || "—"}</td>
-                  <td className="px-3 py-2 text-[var(--bw-ink-muted)]">
-                    {[pt.status, pt.footnote].filter(Boolean).join(" · ") || "—"}
-                  </td>
-                </tr>
-              ))}
+              {[...rec.history].reverse().map((pt) => {
+                const metaPairs = Object.entries(pt.metadata || {}).filter(
+                  ([, v]) => v !== null && v !== undefined && String(v).trim() !== ""
+                );
+                return (
+                  <tr key={pt.period} className="hover:bg-[var(--bw-surface-muted)]/40">
+                    <td className="bw-date px-4 py-2 text-[var(--bw-ink)]">{pt.period}</td>
+                    <td className="bw-num px-3 py-2 text-right font-medium text-[var(--bw-ink)]">
+                      {String(pt.display_value)}
+                    </td>
+                    <td className="px-3 py-2 text-[var(--bw-ink-muted)]">{rec.unit || "—"}</td>
+                    <td className="px-3 py-2 text-[var(--bw-ink-muted)]">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {pt.source_url && (
+                          <a
+                            href={pt.source_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-0.5 font-medium text-[var(--bw-accent)] hover:underline"
+                          >
+                            {rec.entity_type === "company" ? "Filing" : "Source"}
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
+                        {[pt.status, pt.footnote].filter(Boolean).length > 0 && (
+                          <span>{[pt.status, pt.footnote].filter(Boolean).join(" · ")}</span>
+                        )}
+                        {metaPairs.length > 0 && (
+                          <details className="inline-block">
+                            <summary className="cursor-pointer text-[11px] text-[var(--bw-accent)] hover:underline">
+                              Source notes ({metaPairs.length})
+                            </summary>
+                            <dl className="mt-1 space-y-0.5 rounded border border-[var(--bw-border)] bg-[var(--bw-surface-elevated)] p-2 font-mono text-[10.5px]">
+                              {metaPairs.map(([k, v]) => (
+                                <div key={k} className="flex gap-1.5">
+                                  <dt className="font-semibold text-[var(--bw-ink)]">{k}:</dt>
+                                  <dd className="break-all text-[var(--bw-ink-muted)]">
+                                    {typeof v === "object" ? JSON.stringify(v) : String(v)}
+                                  </dd>
+                                </div>
+                              ))}
+                            </dl>
+                          </details>
+                        )}
+                        {!pt.source_url && ![pt.status, pt.footnote].filter(Boolean).length && metaPairs.length === 0 && "—"}
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
       </Card>
 
-      {(rec.attribution || rec.license) && (
-        <Card className="space-y-1 p-4 text-xs text-[var(--bw-ink-muted)]">
+      {(rec.attribution || rec.license || metadataEntries.length > 0 || rec.taxonomy_notices.length > 0) && (
+        <Card className="space-y-3 p-4 text-xs text-[var(--bw-ink-muted)]">
           {rec.attribution && (
             <p>
               <strong className="text-[var(--bw-ink)]">Attribution:</strong> {rec.attribution}
@@ -159,6 +201,37 @@ export default async function LibraryDetailPage({
             <p>
               <strong className="text-[var(--bw-ink)]">License:</strong> {rec.license}
             </p>
+          )}
+          {metadataEntries.length > 0 && (
+            <details>
+              <summary className="cursor-pointer font-medium text-[var(--bw-ink)]">
+                Series definition &amp; metadata ({metadataEntries.length})
+              </summary>
+              <dl className="mt-2 grid grid-cols-1 gap-1.5 rounded-lg border border-[var(--bw-border)] bg-[var(--bw-surface-elevated)] p-3 font-mono text-[11px] sm:grid-cols-2">
+                {metadataEntries.map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="font-semibold text-[var(--bw-ink)]">{k}</dt>
+                    <dd className="break-words text-[var(--bw-ink-muted)]">
+                      {typeof v === "object" ? JSON.stringify(v) : String(v)}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
+          )}
+          {rec.taxonomy_notices.length > 0 && (
+            <div className="space-y-1 border-t border-[var(--bw-border)] pt-2.5 text-[11px]">
+              {rec.taxonomy_notices.map((n, i) => (
+                <p key={i}>
+                  {n.notice}{" "}
+                  {n.url && (
+                    <a href={n.url} target="_blank" rel="noreferrer" className="text-[var(--bw-accent)] hover:underline">
+                      Reference ↗
+                    </a>
+                  )}
+                </p>
+              ))}
+            </div>
           )}
         </Card>
       )}

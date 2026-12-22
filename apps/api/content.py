@@ -251,4 +251,124 @@ BLOG_ARTICLES = [
             },
         ],
     },
+    {
+        "slug": "a-workspace-for-benchmark-research",
+        "date": "2026-09-27",
+        "title": "A workspace for benchmark research",
+        "category": "Workspace",
+        "reading_minutes": 4,
+        "summary": (
+            "Keep watchlists, review statuses, tags, citations, and benchmark snapshots in a portable "
+            "browser-local research notebook alongside the live table."
+        ),
+        "sections": [
+            {
+                "heading": "Local-first research notes with JSON portability",
+                "paragraphs": [
+                    "Benchmark research rarely ends at a single chart. Analysts track review statuses, record methodology caveats, attach source citations, and bookmark groups of commodities for side-by-side comparison.",
+                    "BenchmarkWatcher stores local notes, watchlists, and saved views right in your browser with one-click JSON export and import so your work stays private and portable.",
+                ],
+            },
+        ],
+    },
+    {
+        "slug": "using-jev-for-workbook-analysis",
+        "date": "2026-10-02",
+        "title": "Deterministic calculation behind every workbook answer",
+        "category": "Research",
+        "reading_minutes": 4,
+        "summary": (
+            "Separate exact backend financial arithmetic from narrative explanation so every reported "
+            "ratio, growth rate, and period comparison can be verified against source filings."
+        ),
+        "sections": [
+            {
+                "heading": "Arithmetic first, narrative second",
+                "paragraphs": [
+                    "Financial tables should never rely on an LLM to add or divide reported numbers. Every calculation in BenchmarkWatcher runs deterministically on exact backend observations before any optional commentary is generated.",
+                    "When you connect your own provider key, the model receives only bounded, source-cited evidence rows and explicit per-question consent.",
+                ],
+            },
+        ],
+    },
+    {
+        "slug": "a-new-mark-for-benchmarkwatcher",
+        "date": "2026-10-02",
+        "title": "A new mark for BenchmarkWatcher",
+        "category": "Design",
+        "reading_minutes": 2,
+        "summary": (
+            "Designing a geometric mark—a steady reference stem anchored by three observation points—"
+            "that stays sharp from 16px favicons to full-bleed headers."
+        ),
+        "sections": [
+            {
+                "heading": "Steady geometry across light, dark, and monochrome themes",
+                "paragraphs": [
+                    "A reference tool needs a mark that reads cleanly at toolbar scale without decorative noise. The BenchmarkWatcher emblem pairs a vertical reference baseline with three measured observation points.",
+                    "Because it inherits semantic CSS tokens, the mark adapts automatically across Warm Light, Low-light Dark, Monochrome, Terminal, and Paper appearances.",
+                ],
+            },
+        ],
+    },
+    {
+        "slug": "public-data-around-the-world",
+        "date": "2026-10-03",
+        "title": "Public data around the world",
+        "category": "Data",
+        "reading_minutes": 4,
+        "summary": (
+            "Bringing together World Bank WDI indicators, FAOSTAT agricultural series, and central-bank "
+            "reference rates under consistent units and transparent reuse terms."
+        ),
+        "sections": [
+            {
+                "heading": "One interface for global reference series",
+                "paragraphs": [
+                    "International statistical agencies publish invaluable open histories, but their portals vary widely in schema, update cadence, and download format.",
+                    "Our Source Catalog and Global References directory keep every publisher's attribution, license, refresh date, and exact unit side by side so cross-country comparisons stay grounded in primary data.",
+                ],
+            },
+        ],
+    },
+    {
+        "slug": "research-on-each-device",
+        "date": "2026-10-03",
+        "title": "Research that adapts across every device",
+        "category": "Workspace",
+        "reading_minutes": 3,
+        "summary": (
+            "From compact mobile cards and touch-friendly drawers to dense multi-column desktop tables "
+            "with keyboard shortcuts and resizable detail panels."
+        ),
+        "sections": [
+            {
+                "heading": "Built for both quick checks and deep sessions",
+                "paragraphs": [
+                    "On wide screens, BenchmarkWatcher pairs a collapsible icon rail with a dense sortable table and a resizable slide-over inspection drawer. On phones and tablets, controls fold into clean drawers and stacked observation cards.",
+                    "Keyboard shortcuts including ⌘K, /, ?, Shift+T, J/K, and S keep desktop workflows fast while maintaining accessible touch targets on mobile.",
+                ],
+            },
+        ],
+    },
+    {
+        "slug": "benchmarks-on-a-small-screen",
+        "date": "2026-10-03",
+        "title": "Reading benchmarks clearly on a small screen",
+        "category": "Design",
+        "reading_minutes": 3,
+        "summary": (
+            "How tabular numerals, non-breaking ISO dates, compact density modes, and responsive charts "
+            "preserve legibility without truncating critical units."
+        ),
+        "sections": [
+            {
+                "heading": "No wrapped ISO dates or jittering numbers",
+                "paragraphs": [
+                    "Small screens expose every typographic shortcut: dates break mid-month, misaligned decimals slow scanning, and crowded toolbars push charts below the fold.",
+                    "Using Geist for crisp UI hierarchy paired with JetBrains Mono tabular numerals keeps every price, percentage delta, and observation date crisp and scannable at any viewport width.",
+                ],
+            },
+        ],
+    },
 ]

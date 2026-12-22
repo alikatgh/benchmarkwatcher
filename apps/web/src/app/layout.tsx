@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
+import { Geist, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
 import { THEME_BOOT_SCRIPT } from "@benchmarkwatcher/ui";
 import { Providers } from "@/components/shell/providers";
 import { AppShell } from "@/components/shell/app-shell";
 import "./globals.css";
 
-const inter = Inter({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-geist",
   display: "swap",
 });
 
-const newsreader = Newsreader({
+const sourceSerif4 = Source_Serif_4({
   subsets: ["latin"],
-  variable: "--font-newsreader",
+  variable: "--font-source-serif-4",
   display: "swap",
 });
 
@@ -45,12 +45,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
+      className={`${geist.variable} ${sourceSerif4.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
       </head>
       <body className="font-sans antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-md focus:bg-[var(--bw-accent)] focus:px-3 focus:py-1.5 focus:text-xs focus:font-semibold focus:text-[var(--bw-accent-ink)] focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
         <Providers>
           <AppShell>{children}</AppShell>
         </Providers>

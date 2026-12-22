@@ -1,7 +1,8 @@
 /*
- * BenchmarkWatcher Unified Design Tokens (Tailwind CSS v4)
- * Replaces dual Tailwind v3/v4 builds and 20 legacy stylesheets with one
- * semantic CSS variable layer supporting 6 appearances and 3 change palettes.
+ * BenchmarkWatcher Unified Design Tokens & Motion System (Tailwind CSS v4)
+ * Combines Geist + JetBrains Mono + Source Serif 4 typography discipline
+ * (inspired by Bondy) with BenchmarkWatcher's 6+system appearances,
+ * 3 historical-change palettes, and signature weighted motion choreography.
  */
 
 :root,
@@ -19,6 +20,8 @@ html[data-theme="light"] {
   --bw-accent-hover: #0b4177;
   --bw-accent-ink: #ffffff;
   --bw-accent-soft: rgba(15, 84, 153, 0.09);
+  --bw-card-shadow: 0 1px 2px rgba(38, 35, 32, 0.05), 0 4px 14px -8px rgba(38, 35, 32, 0.08);
+  --bw-scrim: rgba(21, 23, 27, 0.42);
   --bw-chart-line: #0f5499;
   --bw-chart-area-top: rgba(15, 84, 153, 0.22);
   --bw-chart-area-bottom: rgba(15, 84, 153, 0.01);
@@ -42,6 +45,8 @@ html[data-theme="dark"] {
   --bw-accent-hover: #3ec1ce;
   --bw-accent-ink: #071316;
   --bw-accent-soft: rgba(46, 167, 179, 0.14);
+  --bw-card-shadow: 0 6px 24px -10px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  --bw-scrim: rgba(5, 8, 12, 0.72);
   --bw-chart-line: #38c4d1;
   --bw-chart-area-top: rgba(56, 196, 209, 0.25);
   --bw-chart-area-bottom: rgba(56, 196, 209, 0.01);
@@ -65,6 +70,8 @@ html[data-theme="mono-light"] {
   --bw-accent-hover: #2d2d2d;
   --bw-accent-ink: #ffffff;
   --bw-accent-soft: rgba(10, 10, 10, 0.07);
+  --bw-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --bw-scrim: rgba(0, 0, 0, 0.45);
   --bw-chart-line: #111111;
   --bw-chart-area-top: rgba(17, 17, 17, 0.16);
   --bw-chart-area-bottom: rgba(17, 17, 17, 0.01);
@@ -88,6 +95,8 @@ html[data-theme="mono-dark"] {
   --bw-accent-hover: #d8d8d8;
   --bw-accent-ink: #000000;
   --bw-accent-soft: rgba(255, 255, 255, 0.1);
+  --bw-card-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.8);
+  --bw-scrim: rgba(0, 0, 0, 0.78);
   --bw-chart-line: #ffffff;
   --bw-chart-area-top: rgba(255, 255, 255, 0.2);
   --bw-chart-area-bottom: rgba(255, 255, 255, 0.01);
@@ -111,6 +120,8 @@ html[data-theme="bloomberg"] {
   --bw-accent-hover: #ffb463;
   --bw-accent-ink: #0d1014;
   --bw-accent-soft: rgba(255, 159, 56, 0.14);
+  --bw-card-shadow: 0 6px 24px -10px rgba(0, 0, 0, 0.7);
+  --bw-scrim: rgba(5, 8, 12, 0.76);
   --bw-chart-line: #ff9f38;
   --bw-chart-area-top: rgba(255, 159, 56, 0.24);
   --bw-chart-area-bottom: rgba(255, 159, 56, 0.01);
@@ -134,6 +145,8 @@ html[data-theme="ft"] {
   --bw-accent-hover: #7a0c31;
   --bw-accent-ink: #ffffff;
   --bw-accent-soft: rgba(153, 15, 61, 0.09);
+  --bw-card-shadow: 0 1px 2px rgba(51, 48, 46, 0.06), 0 4px 12px -8px rgba(51, 48, 46, 0.1);
+  --bw-scrim: rgba(38, 30, 24, 0.45);
   --bw-chart-line: #0d7680;
   --bw-chart-area-top: rgba(13, 118, 128, 0.22);
   --bw-chart-area-bottom: rgba(13, 118, 128, 0.01);
@@ -189,7 +202,16 @@ html[data-market="monochrome"] {
   --bw-delta-down-bg: var(--bw-surface-muted);
 }
 
-/* Base editorial hygiene */
+/* Motion & choreography tokens (Bondy weighted curve + legacy BenchmarkWatcher timing) */
+:root {
+  --bw-motion-fast: 140ms;
+  --bw-motion-panel: 210ms;
+  --bw-motion-drawer: 260ms;
+  --bw-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --bw-motion-snappy: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Base editorial & institutional numeric hygiene */
 html {
   background-color: var(--bw-bg);
   color: var(--bw-ink);
@@ -203,8 +225,9 @@ html.dark {
 body {
   background-color: var(--bw-bg);
   color: var(--bw-ink);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
 ::selection {
@@ -213,23 +236,220 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--bw-accent);
+  outline: 2px solid color-mix(in srgb, var(--bw-accent) 82%, transparent);
   outline-offset: 2px;
 }
 
 .bw-num {
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
 .bw-date {
   white-space: nowrap;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
+.bw-section-hd {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--bw-ink-muted);
+}
+
+.bw-card-elevated {
+  box-shadow: var(--bw-card-shadow);
+}
+
+/* Keyframes & animated surfaces */
+@keyframes bw-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bw-indicator-in {
+  from {
+    transform: scaleX(0.35);
+    opacity: 0.35;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes bw-content-in {
+  from {
+    opacity: 0.55;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bw-drawer-in {
+  from {
+    opacity: 0.75;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes bw-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bw-dialog-in {
+  from {
+    opacity: 0.6;
+    transform: translate(-50%, calc(-50% + 9px)) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes bw-popover-in {
+  from {
+    opacity: 0.5;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bw-skeleton-pulse {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.bw-page-enter {
+  animation: bw-page-enter 240ms var(--bw-motion-ease) both;
+}
+
+.bw-content-in {
+  animation: bw-content-in 170ms var(--bw-motion-snappy) backwards;
+}
+
+.bw-drawer-in {
+  animation: bw-drawer-in var(--bw-motion-drawer) var(--bw-motion-ease) backwards;
+}
+
+.bw-fade-in {
+  animation: bw-fade-in var(--bw-motion-panel) ease both;
+}
+
+.bw-dialog-in {
+  animation: bw-dialog-in var(--bw-motion-panel) var(--bw-motion-snappy) backwards;
+}
+
+.bw-popover-in {
+  animation: bw-popover-in var(--bw-motion-fast) ease-out backwards;
+}
+
+.bw-tab-underline {
+  position: relative;
+}
+
+.bw-tab-underline[aria-pressed="true"]::after,
+.bw-tab-underline[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--bw-accent);
+  transform-origin: center;
+  animation: bw-indicator-in 180ms var(--bw-motion-snappy) both;
+}
+
+.bw-pressable {
+  transition:
+    background-color var(--bw-motion-fast) ease,
+    border-color var(--bw-motion-fast) ease,
+    color var(--bw-motion-fast) ease,
+    box-shadow var(--bw-motion-fast) ease,
+    transform var(--bw-motion-fast) var(--bw-motion-snappy);
+}
+
+.bw-pressable:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.bw-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bw-surface-muted) 25%,
+    var(--bw-surface-elevated) 50%,
+    var(--bw-surface-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: bw-skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+@media (prefers-contrast: high) {
+  :root,
+  html[data-theme="light"],
+  html[data-theme="ft"] {
+    --bw-border: rgba(0, 0, 0, 0.34);
+    --bw-border-strong: rgba(0, 0, 0, 0.58);
+  }
+  html.dark {
+    --bw-border: rgba(255, 255, 255, 0.3);
+    --bw-border-strong: rgba(255, 255, 255, 0.54);
+  }
+}
+
+/* Dual-layer reduced motion (OS preference + explicit in-app Display Setting) */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  .bw-pressable:active:not(:disabled) {
+    transform: none !important;
+  }
+}
+
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-reduced-motion="true"] .bw-pressable:active:not(:disabled) {
+  transform: none !important;
 }

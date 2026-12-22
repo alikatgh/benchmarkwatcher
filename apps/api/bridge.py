@@ -827,7 +827,56 @@ class DomainBridge:
             if not ql or all(tok in hay for tok in ql.split()):
                 results.append(p)
 
-        return {"query": q, "results": results[:24]}
+        # Deep search across SEC companies, individual public-library series, and global references
+        if len(q) >= 2:
+            try:
+                sec_hits = self.list_library_series(q=q, company=True, page=1, page_size=6)
+                for row in sec_hits.get("records", []):
+                    results.append({
+                        "id": f"company-{row['entity_id']}",
+                        "kind": "company",
+                        "title": row["entity_name"],
+                        "subtitle": f"SEC EDGAR · CIK {row['entity_id']}",
+                        "href": f"/companies/{row['entity_id']}",
+                        "badge": "SEC",
+                        "meta": f"{row.get('series_count') or row.get('observation_count', 0):,} series",
+                    })
+            except Exception:
+                pass
+
+            try:
+                lib_hits = self.list_library_series(q=q, company=False, page=1, page_size=6)
+                for row in lib_hits.get("records", []):
+                    if not row.get("id"):
+                        continue
+                    results.append({
+                        "id": f"series-{row['id']}",
+                        "kind": "dataset",
+                        "title": f"{row['entity_name']} — {row.get('indicator_name') or row['id']}",
+                        "subtitle": f"{row.get('publisher') or row.get('source', '')} · {row.get('dataset_name') or ''}",
+                        "href": f"/data/{row['id']}",
+                        "badge": row.get("dataset") or "Library",
+                        "meta": str(row.get("last_period") or ""),
+                    })
+            except Exception:
+                pass
+
+            try:
+                ref_hits = self.list_global_references(q=q, page=1, page_size=6)
+                for row in ref_hits.get("records", []):
+                    results.append({
+                        "id": f"ref-{row['id']}",
+                        "kind": "reference",
+                        "title": row["name"],
+                        "subtitle": f"{row.get('country') or ''} · {row.get('source_name') or ''}".strip(" ·"),
+                        "href": f"/references/{row['id']}",
+                        "badge": row.get("reference_type_label") or "Reference",
+                        "meta": str(row.get("latest_period") or row.get("latest_date") or ""),
+                    })
+            except Exception:
+                pass
+
+        return {"query": q, "results": results[:36]}
 
     # --- Workspace (Authenticated Company Research) ---
 

@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn, formatPercent } from "./utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md text-xs font-medium transition-colors cursor-pointer disabled:pointer-events-none disabled:opacity-50 select-none",
+  "bw-pressable inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md text-xs font-medium cursor-pointer disabled:pointer-events-none disabled:opacity-50 select-none",
   {
     variants: {
       variant: {
@@ -49,6 +49,78 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   )
 );
 Button.displayName = "Button";
+
+export interface SegmentedOption<T extends string> {
+  value: T;
+  label: React.ReactNode;
+  disabled?: boolean;
+  title?: string;
+}
+
+export function SegmentedControl<T extends string>({
+  options,
+  value,
+  onChange,
+  ariaLabel,
+  size = "xs",
+  className,
+}: {
+  options: Array<SegmentedOption<T>>;
+  value: T;
+  onChange: (value: T) => void;
+  ariaLabel?: string;
+  size?: "xs" | "sm";
+  className?: string;
+}) {
+  const activeIdx = Math.max(
+    0,
+    options.findIndex((o) => o.value === value)
+  );
+  const count = Math.max(1, options.length);
+
+  return (
+    <div
+      role="radiogroup"
+      aria-label={ariaLabel}
+      className={cn(
+        "relative inline-grid items-center rounded-md border border-[var(--bw-border)] bg-[var(--bw-surface-elevated)] p-0.5 select-none",
+        className
+      )}
+      style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}
+    >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0.5 left-0.5 rounded-[5px] bg-[var(--bw-accent)] shadow-xs"
+        style={{
+          width: `calc((100% - 4px) / ${count})`,
+          transform: `translateX(${activeIdx * 100}%)`,
+          transition: "transform 170ms var(--bw-motion-ease)",
+        }}
+      />
+      {options.map((opt) => {
+        const active = opt.value === value;
+        return (
+          <button
+            key={opt.value}
+            type="button"
+            role="radio"
+            aria-checked={active}
+            disabled={opt.disabled}
+            title={opt.title}
+            onClick={() => !opt.disabled && onChange(opt.value)}
+            className={cn(
+              "relative z-10 inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-[5px] font-medium transition-colors duration-150 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40",
+              size === "xs" ? "px-2 py-1 text-[11px]" : "px-2.5 py-1 text-xs",
+              active ? "text-[var(--bw-accent-ink)]" : "text-[var(--bw-ink-muted)] hover:text-[var(--bw-ink)]"
+            )}
+          >
+            {opt.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 export function Badge({
   className,
@@ -120,7 +192,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-xl border border-[var(--bw-border)] bg-[var(--bw-surface)] text-[var(--bw-ink)]",
+        "bw-card-elevated rounded-xl border border-[var(--bw-border)] bg-[var(--bw-surface)] text-[var(--bw-ink)]",
         className
       )}
       {...props}
